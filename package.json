@@ -27,7 +27,7 @@
         "@types/cors": "^2.8.19",
         "@types/express": "^5.0.6",
         "@types/node": "^26.6.6",
-        "body-parser": "^1.20.9",
+        "body-parser": "^2.4.0",
         "cors": "^2.8.6",
         "cron": "^4.4.0",
         "dotenv": "^16.6.1",
