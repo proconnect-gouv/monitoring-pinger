@@ -35,7 +35,7 @@
         "http-status": "^1.8.1",
         "jsonwebtoken": "^9.0.3",
         "matrix-bot-sdk": "^0.8.0",
-        "pg": "^8.22.0",
+        "pg": "^8.23.1",
         "pg-connection-string": "^2.14.1",
         "typeorm": "^0.3.31",
         "zod": "^4.6.7"
