@@ -26,7 +26,7 @@
     "dependencies": {
         "@types/cors": "^2.8.19",
         "@types/express": "^5.0.6",
-        "@types/node": "^26.6.6",
+        "@types/node": "^26.6.11",
         "body-parser": "^1.20.9",
         "cors": "^2.8.6",
         "cron": "^4.4.0",
@@ -41,7 +41,7 @@
         "zod": "^4.6.7"
     },
     "engines": {
-        "node": "^26.13.1"
+        "node": "^26.14.0"
     },
     "prettier": {
         "plugins": [
