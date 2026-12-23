@@ -8,6 +8,8 @@ This application pings the ProConnect team whenever an incident is received via 
 
 `npm run startDev`
 
+Compile le code dans `dist`, puis le recompile à chaque modification (`tsc --watch`) et relance le serveur dès que `dist` change (`node --watch`).
+
 ### En prod
 
 `npm run build && npm run start`
