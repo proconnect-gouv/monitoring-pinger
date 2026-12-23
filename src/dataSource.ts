@@ -2,6 +2,7 @@ import { DataSource } from "typeorm";
 import { config } from "./config";
 
 import { Incident } from "./modules/incident/incident.entity";
+import { MatrixSession } from "./modules/matrixSession/matrixSession.entity";
 
 const dataSource = new DataSource({
   type: "postgres",
@@ -12,7 +13,7 @@ const dataSource = new DataSource({
   database: config.DATABASE_NAME,
   logging: ["warn", "error"],
   connectTimeoutMS: 20000,
-  entities: [Incident],
+  entities: [Incident, MatrixSession],
   subscribers: [],
   migrations: ["**/migrations/*.js"],
 });
