@@ -1,32 +1,25 @@
 import { MatrixAuth, MatrixClient } from "matrix-bot-sdk";
 import { config } from "../config";
+import { matrixSessionStore } from "../modules/matrixSession";
+import { buildMatrixSender } from "./matrixSender";
 
-function buildMatrix() {
-  const auth = new MatrixAuth(config.MATRIX_SERVER_URL);
-  let client: MatrixClient | null = null;
+const DEVICE_NAME = "monitoring-pinger";
 
-  return { initialize, sendMessage };
-
-  async function initialize() {
-    client = await auth.passwordLogin(
+const matrix = buildMatrixSender({
+  login: async () => {
+    const client = await new MatrixAuth(config.MATRIX_SERVER_URL).passwordLogin(
       config.TCHAP_USERNAME,
       config.TCHAP_PASSWORD,
+      DEVICE_NAME,
     );
-
-    await client.start();
-  }
-
-  function sendMessage(message: string) {
-    if (!client) {
-      throw new Error(`Client not initialized ; could not send message`);
-    }
-    return client.sendMessage(config.DEFAULT_ROOM_ID, {
-      body: message,
-      msgtype: "m.text",
-    });
-  }
-}
-
-const matrix = buildMatrix();
+    return client.accessToken;
+  },
+  send: (accessToken, message) =>
+    new MatrixClient(config.MATRIX_SERVER_URL, accessToken).sendMessage(
+      config.DEFAULT_ROOM_ID,
+      { body: message, msgtype: "m.text" },
+    ),
+  store: matrixSessionStore,
+});
 
 export { matrix };

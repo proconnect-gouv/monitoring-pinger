@@ -1,6 +1,5 @@
 import { CronJob } from "cron";
 import { dataSource } from "../dataSource";
-import { matrix } from "../lib/matrix";
 import { incidentService } from "../modules/incident";
 
 async function buildCron() {
@@ -9,10 +8,6 @@ async function buildCron() {
   console.log("Initializing database...");
   await dataSource.initialize();
   console.log("Database initialized!");
-
-  console.log(`Initialisation du client Matrix...`);
-  await matrix.initialize();
-  console.log(`Initialisation du client Matrix réussie !`);
 
   CronJob.from({
     cronTime: "* * * * *",
@@ -24,4 +19,7 @@ async function buildCron() {
   console.log("Cron jobs started");
 }
 
-buildCron();
+buildCron().catch((error) => {
+  console.error(error);
+  process.exit(1);
+});
