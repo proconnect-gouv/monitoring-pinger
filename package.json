@@ -6,11 +6,10 @@
     "scripts": {
         "build": "tsc",
         "start": "node dist",
-        "startDev": "node --watch --require ts-node/register ./index.ts",
+        "startDev": "npm run build && (npm run build -- --watch --preserveWatchOutput & node --watch dist)",
         "migration:generate": "typeorm migration:generate -d dist/src/dataSource.js src/migrations/$npm_config_name",
         "migration:run": "typeorm migration:run -d dist/src/dataSource.js",
-        "typeorm": "typeorm-ts-node-esm",
-        "test": "node --require ts-node/register --test --test-concurrency=4 'src/**/*.test.ts'",
+        "test": "npm run build && node --test --test-concurrency=4 'dist/src/**/*.test.js'",
         "format": "prettier --write '**/*.ts'",
         "lint": "prettier --check '**/*.ts' && npm run type:check",
         "type:check": "tsc --noEmit"
@@ -20,7 +19,6 @@
     "devDependencies": {
         "prettier": "^3.10.3",
         "prettier-plugin-organize-imports": "^4.3.0",
-        "ts-node": "^10.9.2",
         "typescript": "^7.0.2"
     },
     "dependencies": {
