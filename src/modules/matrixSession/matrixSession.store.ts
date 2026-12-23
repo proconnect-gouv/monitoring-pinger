@@ -13,14 +13,12 @@ async function getAccessToken(): Promise<string | null> {
 }
 
 async function saveAccessToken(accessToken: string): Promise<void> {
-  await dataSource.getRepository(MatrixSession).upsert(
-    {
-      id: SESSION_ID,
-      accessToken,
-      createdAt: new Date().toISOString(),
-    },
-    ["id"],
-  );
+  await dataSource
+    .getRepository(MatrixSession)
+    .upsert(
+      { id: SESSION_ID, accessToken, updatedAt: new Date().toISOString() },
+      ["id"],
+    );
 }
 
 export { matrixSessionStore };

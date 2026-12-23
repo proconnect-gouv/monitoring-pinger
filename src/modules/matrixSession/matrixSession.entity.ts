@@ -1,4 +1,10 @@
-import { Column, Entity, PrimaryColumn } from "typeorm";
+import {
+  Column,
+  CreateDateColumn,
+  Entity,
+  PrimaryColumn,
+  UpdateDateColumn,
+} from "typeorm";
 
 // A single row (id = 1) holds the Tchap access token shared by every process.
 @Entity()
@@ -9,6 +15,9 @@ export class MatrixSession {
   @Column()
   accessToken: string;
 
-  @Column({ type: "timestamptz", default: () => "now()" })
+  @CreateDateColumn({ type: "timestamptz" })
   createdAt: string;
+
+  @UpdateDateColumn({ type: "timestamptz" })
+  updatedAt: string;
 }
